@@ -5,7 +5,7 @@ Titre : Max Payne 1 en français : écran large, textures HD, son 3D et sans pla
 Images : dans l'éditeur du guide Steam, onglet « Images », envoie les PNG du dossier images/ (et, si tu veux,
 des captures de images-steam/). Puis, là où une ligne « >> IMAGE » l'indique, clique sur l'image envoyée pour
 insérer sa balise [previewimg=...], et supprime la ligne « >> IMAGE ».
-Vignette du guide : images/banniere.png.
+Vignette du guide : images/vignette.png (Steam la veut carrée).
 Résumé : Installer Max Payne 1 (Steam) sur un PC récent : écran large, textures HD, son 3D, français (voix FR ou VO), exécutable 4 Go contre les plantages. Script automatique ou installation pas à pas.
 =====================================================================
 

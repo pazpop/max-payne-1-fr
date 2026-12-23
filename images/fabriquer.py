@@ -75,6 +75,20 @@ def banniere():
     return "banniere", l, h, svg(l, h, contenu)
 
 
+def vignette():
+    """Vignette carree du guide Steam (Steam la veut carree, plus de 195 px de cote)."""
+    l = h = 512
+    contenu = (fond(l, h, 4, flocons=70)
+               + f'<rect x="{l / 2 - 40}" y="150" width="80" height="4" fill="{ROUGE}"/>'
+               + f'<text x="{l / 2}" y="230" font-family="{TITRE}" font-weight="bold" font-size="64" letter-spacing="6" '
+                 f'fill="#ffffff" text-anchor="middle">MAX</text>'
+               + f'<text x="{l / 2}" y="300" font-family="{TITRE}" font-weight="bold" font-size="64" letter-spacing="6" '
+                 f'fill="#ffffff" text-anchor="middle">PAYNE</text>'
+               + f'<text x="{l / 2}" y="350" font-family="{TEXTE}" font-size="22" letter-spacing="4" fill="{GLACE}" '
+                 f'text-anchor="middle">GUIDE EN FRANÇAIS</text>')
+    return "vignette", l, h, svg(l, h, contenu)
+
+
 def etapes():
     l, h = 1280, 300
     noms = [("Sauvegarde", ""), ("Widescreen", "Fix"), ("Textures", "HD"), ("Traduction", "française"),
@@ -155,5 +169,5 @@ def convertir(nom, largeur, hauteur, code_svg):
 
 
 if __name__ == "__main__":
-    for image in [banniere(), etapes(), dossier(), *entetes()]:
+    for image in [banniere(), vignette(), etapes(), dossier(), *entetes()]:
         convertir(*image)
