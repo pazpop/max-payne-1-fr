@@ -1,0 +1,255 @@
+=====================================================================
+GUIDE STEAM : MAX PAYNE 1
+Format : balises des guides Steam. Chaque bloc "SECTION" = une section du guide, à coller telle quelle.
+Titre : Max Payne 1 en français : écran large, textures HD, son 3D et sans plantage
+Résumé : Installer Max Payne 1 (Steam) sur un PC récent : écran large, textures HD, son 3D, français (voix FR ou VO), exécutable 4 Go contre les plantages. Script automatique ou installation pas à pas.
+=====================================================================
+
+
+=== SECTION 1 : Introduction ===
+
+[h1]Max Payne 1 sur un PC récent[/h1]
+
+Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français, et surtout [b]sans plantage[/b]. J'ai terminé le jeu en entier avec cette installation (Windows 11, RTX 3080).
+
+[b]Ce que tu obtiens[/b]
+[list]
+[*] Le jeu en 16:9, avec l'interface et le champ de vision corrigés
+[*] Les textures HD du MP25 Anniversary Remaster
+[*] Le son 3D d'origine (EAX) qui revient
+[*] Le jeu en français : textes et voix françaises, ou voix anglaises sous-titrées en français
+[*] Un exécutable 4 Go : sans lui, les textures HD font planter le jeu
+[*] En option : la difficulté adaptative retirée
+[/list]
+
+[b]Deux façons de faire[/b]
+[list]
+[*] [b]Avec le script[/b] (section 3) : il fait tout, vérifie tout, et demande avant chaque modification. C'est le plus simple et le plus sûr.
+[*] [b]À la main[/b] (sections 4 à 9) : chaque étape expliquée.
+[/list]
+
+[b]Le dépôt GitHub[/b] (script, guide, mises à jour) :
+[url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url]
+
+[b]À savoir avant de commencer[/b]
+[list]
+[*] Ce guide ne distribue aucun fichier du jeu ni des mods : tous les liens mènent aux pages de leurs auteurs.
+[*] Il faut un compte Nexus Mods gratuit, et environ 10 Go d'espace libre.
+[*] Je ne suis lié ni à Remedy, ni à Rockstar, ni aux auteurs des mods. Tout se fait sur ta propre copie, à tes risques.
+[*] Guide et script écrits avec l'aide d'une IA, puis testés en vrai sur le jeu.
+[/list]
+
+
+=== SECTION 2 : Préparation ===
+
+[h1]Préparation[/h1]
+
+[olist]
+[*] Installe [b]Max Payne[/b] avec Steam, lance-le une fois jusqu'au menu, puis quitte. Ça crée ses fichiers de réglages.
+[*] Repère le dossier du jeu : clic droit sur le jeu dans Steam > [b]Gérer[/b] > [b]Parcourir les fichiers locaux[/b]. C'est le dossier qui contient [b]maxpayne.exe[/b]. Dans la suite, je l'appelle « le dossier du jeu ».
+[*] Installe [url=https://www.7-zip.org]7-Zip[/url] (gratuit), pour extraire les textures.
+[*] Crée un dossier [b]MaxPayne1-Mods[/b] dans tes Téléchargements.
+[*] Télécharge ces trois fichiers dans ce dossier :
+[list]
+[*] Textures HD : [url=https://www.nexusmods.com/maxpayne/mods/45]Nexus Mods, mod 45[/url], onglet [b]Files[/b], fichier principal (environ 3,4 Go). Pour un fichier de cette taille, prends « Standard download ».
+[*] Traduction française : [url=https://www.nexusmods.com/maxpayne/mods/24]Nexus Mods, mod 24[/url], l'archive « French Localization ».
+[*] Difficulté (facultatif) : [url=https://www.moddb.com/downloads/mpadaptivedifficultyremover]Adaptive Difficulty Remover sur ModDB[/url].
+[/list]
+[/olist]
+
+Le Widescreen Fix et Steamless n'ont pas besoin d'être téléchargés si tu utilises le script : il les prend lui-même sur GitHub.
+
+
+=== SECTION 3 : Méthode rapide, le script ===
+
+[h1]Méthode rapide : le script d'installation[/h1]
+
+Le script [b]Installer-MaxPayne1.ps1[/b] fait toutes les étapes de ce guide. Tu peux le relancer autant que tu veux : il saute ce qui est déjà fait et vérifie tes réglages.
+
+[olist]
+[*] Va sur [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url], clique sur le bouton vert [b]Code[/b] > [b]Download ZIP[/b], puis extrais le zip où tu veux.
+[*] Ouvre le dossier extrait, fais un clic droit dans un espace vide > [b]Ouvrir dans le Terminal[/b].
+[*] D'abord un essai à blanc, qui montre ce que le script ferait sans rien toucher :
+[code]powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1 -Simulation[/code]
+[*] Puis l'installation, qui demande avant chaque étape :
+[code]powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1[/code]
+[*] Réponds [b]o[/b] (oui) aux questions. La première fois, il te demande les voix : [b]1[/b] = françaises, [b]2[/b] = anglaises avec textes et sous-titres en français.
+[*] À la fin, il affiche un bilan. Tout doit être « OK ».
+[/olist]
+
+[b]Ce que fait le script[/b]
+[list]
+[*] Il trouve le jeu tout seul, télécharge le Widescreen Fix et Steamless sur GitHub et vérifie leur empreinte.
+[*] Il installe les textures, le français, l'exécutable 4 Go et la difficulté, puis règle le jeu.
+[*] Il copie chaque fichier du jeu qu'il remplace dans [b]_Backup_Originaux[/b].
+[*] Il vérifie que tes fichiers de niveau ne sont pas abîmés (certaines copies Steam françaises le sont).
+[/list]
+
+[b]Bon à savoir[/b]
+[list]
+[*] [b]-ExecutionPolicy Bypass[/b] ne vaut que pour cette commande : ton réglage Windows ne change pas.
+[*] Pour changer de voix plus tard : ajoute [b]-Voix Francaises[/b] ou [b]-Voix Anglaises[/b] à la commande.
+[*] Si le script dit que [b]settings.ini[/b] n'existe pas encore : lance le jeu une fois, quitte-le, puis relance le script.
+[/list]
+
+Avec le script, tu as fini : passe directement à la section 10 (Dépannage) si quelque chose coince.
+
+
+=== SECTION 4 : Sauvegarde (à la main) ===
+
+[h1]À la main, étape 1 : la sauvegarde[/h1]
+
+Dans le dossier du jeu, crée un dossier [b]_Backup_Originaux[/b] et copies-y [b]maxpayne.exe[/b] et tous les fichiers [b].dll[/b].
+
+Si quelque chose tourne mal, tu remets ces fichiers, ou tu fais « Vérifier l'intégrité des fichiers » dans Steam (clic droit sur le jeu > Propriétés > Fichiers installés).
+
+
+=== SECTION 5 : Écran large (à la main) ===
+
+[h1]Étape 2 : le Widescreen Fix[/h1]
+
+Ce correctif de ThirteenAG met le jeu en écran large, corrige le champ de vision et l'interface, limite le jeu à 60 images par seconde, le fait passer par Direct3D 9 et ramène le son 3D (DSOAL).
+
+[olist]
+[*] Télécharge [b]MaxPayne.WidescreenFix.zip[/b] sur [url=https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/mp1]la page GitHub du correctif[/url].
+[*] Extrais le zip [b]dans le dossier du jeu[/b], à côté de maxpayne.exe. Accepte de remplacer [b]MSVCP60.DLL[/b] : il est dans ta sauvegarde.
+[*] Vérifie qu'un dossier [b]scripts[/b] est apparu, avec [b]MaxPayne.WidescreenFix.ini[/b] et [b]dxwrapper.ini[/b] dedans.
+[/olist]
+
+
+=== SECTION 6 : Textures HD (à la main) ===
+
+[h1]Étape 3 : les textures HD[/h1]
+
+[olist]
+[*] Clic droit sur l'archive des textures (.7z) > 7-Zip > [b]Extraire vers...[/b]
+[*] Choisis [b]le dossier du jeu[/b] lui-même, et [b]pas[/b] son dossier data : l'archive contient déjà un dossier [b]data[/b]. Si tu extrais dans data, tu obtiens data\data et le jeu ignore les textures.
+[*] Accepte de remplacer les fichiers. L'extraction prend quelques minutes (environ 4,3 Go).
+[/olist]
+
+[b]Important :[/b] avec ces textures, le jeu dépasse la mémoire qu'il a le droit d'utiliser. Fais l'étape 5 (exécutable 4 Go) avant de jouer.
+
+
+=== SECTION 7 : Français (à la main) ===
+
+[h1]Étape 4 : le jeu en français[/h1]
+
+L'archive de la traduction contient deux fichiers [b].mpm[/b] :
+[list]
+[*] [b]MP1_Full_fr-FR.mpm[/b] : textes et voix en français ;
+[*] [b]MP1_TextOnly_fr-FR.mpm[/b] : voix anglaises d'origine, textes et sous-titres en français.
+[/list]
+
+[olist]
+[*] Choisis-en [b]un seul[/b], et copie-le dans le dossier du jeu, à côté de maxpayne.exe.
+[*] Renomme-le en remplaçant [b].mpm[/b] par [b].ras[/b] (par exemple MP1_Full_fr-FR.ras). Comme ça, le jeu le charge toujours, sans passer par le choix de mod du lanceur.
+[*] Jamais les deux en même temps. Pour changer de voix, supprime l'un et mets l'autre.
+[/olist]
+
+Si Windows cache les extensions, active-les : Explorateur > Affichage > Afficher > Extensions de noms de fichiers.
+
+
+=== SECTION 8 : Exécutable 4 Go (à la main) ===
+
+[h1]Étape 5 : l'exécutable 4 Go (indispensable avec les textures HD)[/h1]
+
+[b]Le problème :[/b] Max Payne est un programme 32 bits, limité à 2 Go de mémoire. Les textures HD des niveaux pèsent environ 3,9 Go. Le jeu plante au chargement d'un niveau avec [b]E_OUTOFMEMORY[/b]. Chez moi, baisser les réglages n'a pas suffi.
+
+[b]La solution :[/b] activer le drapeau « Large Address Aware » (LAA), qui donne 4 Go au jeu. Mais sur la version Steam, l'exécutable est enveloppé par une protection (SteamStub) qui l'empêche alors de démarrer (« Application load error 3:0000065432 »). Il faut d'abord retirer cette enveloppe avec l'outil libre Steamless.
+
+[quote]Cette étape modifie l'exécutable de [b]ta propre copie[/b] du jeu, uniquement pour lui donner 4 Go. Garde l'original : il est dans _Backup_Originaux. Une vérification des fichiers par Steam remet l'exécutable d'origine.[/quote]
+
+[olist]
+[*] Télécharge [b]Steamless v3.1.0.5[/b] sur [url=https://github.com/atom0s/Steamless/releases]la page GitHub de Steamless[/url] et extrais-le dans un dossier de travail.
+[*] Copie [b]maxpayne.exe[/b] dans ce dossier de travail.
+[*] Lance [b]Steamless.exe[/b], choisis cette copie, laisse les options par défaut, clique sur [b]Unpack File[/b].
+[*] Steamless crée [b]maxpayne.exe.unpacked.exe[/b] à côté de la copie.
+[*] Active le drapeau LAA sur ce nouveau fichier. Avec un éditeur hexadécimal ou un outil « 4GB Patch », c'est un seul octet de l'en-tête : la valeur « Characteristics » passe de [b]0x10F[/b] à [b]0x12F[/b]. Le script le fait tout seul, c'est la façon la plus sûre.
+[*] Renomme le résultat en [b]maxpayne.exe[/b] et remplace celui du dossier du jeu.
+[*] Lance le jeu et charge un niveau.
+[/olist]
+
+
+=== SECTION 9 : Réglages et difficulté (à la main) ===
+
+[h1]Étape 6 : les réglages[/h1]
+
+[b]Dans le lanceur du jeu[/b] : 1920x1080, anticrénelage 8, filtrage anisotrope, tous les détails en élevé.
+
+Le lanceur s'arrête à 1920x1080. J'ai essayé d'écrire 2560x1440 dans les réglages : le jeu remet 1920x1080. L'image reste en 16:9, ta carte graphique l'agrandit à l'écran.
+
+J'ai fini le jeu avec « Textures des niveaux » en [b]moyen[/b]. En élevé, c'est plus beau, mais si le jeu plante avec E_OUTOFMEMORY malgré l'exécutable 4 Go, repasse-les en moyen.
+
+[b]Dans scripts\MaxPayne.WidescreenFix.ini[/b] (avec le Bloc-notes, jeu fermé) :
+[code]WriteSettingsToFile = 1[/code]
+Le jeu range alors ses réglages dans [b]Documents\Max Payne Savegames\settings.ini[/b] plutôt que dans le registre. Laisse [b]SMAA = 0[/b] : il ne marche pas avec l'anticrénelage du jeu.
+
+[b]Dans scripts\dxwrapper.ini[/b] : rien à changer. Direct3D 9 et la limite à 60 images/s sont déjà actifs par défaut.
+
+[h1]Étape 7 (facultatif) : la difficulté « Fugitive »[/h1]
+
+Par défaut, Max Payne adapte sa difficulté à ta façon de jouer, ce qui la rend irrégulière. Le mod Adaptive Difficulty Remover retire cette adaptation, mais ses valeurs rendent le jeu trop facile. Je les ai durcies.
+
+[olist]
+[*] Copie [b]difficulty.txt[/b] de l'archive dans le dossier [b]data[/b] du jeu.
+[*] Ouvre-le avec le Bloc-notes. Ne modifie que ce qui est [b]avant[/b] la ligne [nightmare] : c'est la difficulté « Fugitive », en trois blocs (minimum, défaut, maximum). Mets les mêmes valeurs dans les trois.
+[/olist]
+
+[table]
+[tr][th]Réglage[/th][th]Mod[/th][th]Mon réglage[/th][/tr]
+[tr][td]EnemyHealthMultiplier (vie des ennemis)[/td][td]0.3[/td][td]0.8[/td][/tr]
+[tr][td]PlayerHealthMultiplier (vie du joueur)[/td][td]2.9[/td][td]1.5[/td][/tr]
+[tr][td]AmmoFoundMultiplier (munitions trouvées)[/td][td]1.5[/td][td]1.2[/td][/tr]
+[tr][td]HealthGainedFromPainkiller (antalgiques)[/td][td]100%[/td][td]50%[/td][/tr]
+[tr][td]HealthRegenerateMultiplier (régénération)[/td][td]6%[/td][td]3%[/td][/tr]
+[tr][td]HealthGainedImmediately (soin immédiat)[/td][td]8%[/td][td]4%[/td][/tr]
+[/table]
+
+Pour ajuster à ton goût, ce sont la régénération et les antalgiques qui comptent le plus. Garde le point-virgule à la fin de chaque ligne.
+
+
+=== SECTION 10 : Dépannage ===
+
+[h1]Dépannage[/h1]
+
+[b]« Application load error 3:0000065432 » au lancement[/b]
+Le drapeau 4 Go a été activé sans retirer la protection Steam. Repars de l'exécutable d'origine et fais l'étape 5 dans l'ordre : Steamless d'abord, puis le drapeau.
+
+[b]« E_OUTOFMEMORY » au chargement d'un niveau[/b]
+L'exécutable 4 Go n'est pas en place (étape 5). S'il l'est, repasse « Textures des niveaux » en moyen.
+
+[b]« Invalid Data Read from R_memory File »[/b]
+Certaines copies Steam françaises ont des fichiers de niveau abîmés. Fais « Vérifier l'intégrité des fichiers » dans Steam. Le script détecte ce problème tout seul.
+
+[b]Le jeu reste en anglais[/b]
+Vérifie que le fichier de traduction est à côté de maxpayne.exe, qu'il finit bien par [b].ras[/b] (et pas .ras.mpm ni .mpm), et qu'il n'y en a qu'un.
+
+[b]Les textures HD n'apparaissent pas[/b]
+Regarde s'il existe un dossier data\data : l'archive a été extraite au mauvais endroit (étape 3).
+
+[b]Les écrans de chargement sont rognés[/b]
+C'est connu avec le Widescreen Fix, l'auteur des textures le signale aussi. Sans conséquence.
+
+[b]Revenir à l'état d'origine[/b]
+Remets les fichiers de _Backup_Originaux, ou fais « Vérifier l'intégrité des fichiers » dans Steam. Pour la difficulté d'origine, supprime data\difficulty.txt.
+
+
+=== SECTION 11 : Liens et crédits ===
+
+[h1]Liens et crédits[/h1]
+
+Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
+[list]
+[*] Widescreen Fix, ThirteenAG : [url=https://github.com/ThirteenAG/WidescreenFixesPack]github.com/ThirteenAG/WidescreenFixesPack[/url]
+[*] MP25 Anniversary Remaster, andrew22 : [url=https://www.nexusmods.com/maxpayne/mods/45]nexusmods.com/maxpayne/mods/45[/url]
+[*] Traduction française : [url=https://www.nexusmods.com/maxpayne/mods/24]nexusmods.com/maxpayne/mods/24[/url]
+[*] Adaptive Difficulty Remover : [url=https://www.moddb.com/downloads/mpadaptivedifficultyremover]moddb.com[/url]
+[*] Steamless, atom0s : [url=https://github.com/atom0s/Steamless]github.com/atom0s/Steamless[/url]
+[*] 7-Zip : [url=https://www.7-zip.org]7-zip.org[/url]
+[/list]
+
+[b]Voir aussi[/b] : [url=https://www.mulderland.com/fr/games/max-payne]Mulderland[/url] propose un installateur Max Payne qui va dans le même sens, avec une fenêtre de réglages. Il ne propose le français qu'avec les voix anglaises et utilise un exécutable 4 Go déjà modifié par un tiers.
+
+[b]Le script et ce guide[/b] : [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url]
+
+Si ce guide t'a aidé, un pouce et un favori me font plaisir. Dis-moi en commentaire ce qui a coincé chez toi.
