@@ -80,7 +80,7 @@ Le script [b]Installer-MaxPayne1.ps1[/b] fait toutes les étapes de ce guide. Tu
 
 [olist]
 [*] Va sur [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url], clique sur le bouton vert [b]Code[/b] > [b]Download ZIP[/b], puis extrais le zip où tu veux.
-[*] Ouvre le dossier extrait, fais un clic droit dans un espace vide > [b]Ouvrir dans le Terminal[/b].
+[*] Ouvre le dossier extrait, fais un clic droit dans un espace vide > [b]Ouvrir dans le Terminal[/b]. Sous Windows 10 : clique dans la barre d'adresse du dossier, tape [b]powershell[/b] et appuie sur Entrée.
 [*] D'abord un essai à blanc, qui montre ce que le script ferait sans rien toucher :
 [code]powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1 -Simulation[/code]
 [*] Puis l'installation, qui demande avant chaque étape :
@@ -281,8 +281,6 @@ Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
 [*] Steamless, atom0s : [url=https://github.com/atom0s/Steamless]github.com/atom0s/Steamless[/url]
 [*] 7-Zip : [url=https://www.7-zip.org]7-zip.org[/url]
 [/list]
-
-[b]Voir aussi[/b] : [url=https://www.mulderland.com/fr/games/max-payne]Mulderland[/url] propose un installateur Max Payne qui va dans le même sens, avec une fenêtre de réglages. Il ne propose le français qu'avec les voix anglaises et utilise un exécutable 4 Go déjà modifié par un tiers.
 
 [b]Le script et ce guide[/b] : [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url]
 

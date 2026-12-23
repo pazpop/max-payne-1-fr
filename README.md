@@ -13,7 +13,6 @@ Un guide et un script pour remettre à neuf Max Payne (2001) sur un PC récent :
 - [La difficulté « Fugitive »](#la-difficulté--fugitive-)
 - [Les problèmes que j'ai eus](#les-problèmes-que-jai-eus)
 - [Revenir en arrière](#revenir-en-arrière)
-- [Voir aussi](#voir-aussi)
 - [À savoir](#à-savoir)
 
 ## Les mods
@@ -37,7 +36,7 @@ Il faut aussi [7-Zip](https://www.7-zip.org) pour extraire les textures. Nexus M
 1. Installe le jeu avec Steam, lance-le une fois jusqu'au menu, puis quitte.
 2. Télécharge ce dépôt : bouton vert **Code** → **Download ZIP**, puis extrais-le où tu veux.
 3. Télécharge les textures, la traduction et le mod de difficulté (liens ci-dessus) dans `Téléchargements\MaxPayne1-Mods`. Le script les y cherche.
-4. Ouvre le dossier du dépôt extrait, fais un clic droit dans un espace vide → **Ouvrir dans le Terminal**.
+4. Ouvre le dossier du dépôt extrait, fais un clic droit dans un espace vide → **Ouvrir dans le Terminal**. Sous Windows 10 : clique dans la barre d'adresse du dossier, tape `powershell` et appuie sur Entrée.
 5. D'abord un essai à blanc, qui montre ce que le script ferait sans rien toucher :
 
 ```powershell
@@ -113,10 +112,6 @@ La visée assistée, le bullet time, Hard-Boiled et Dead on Arrival ne changent 
 
 - Exécutable et DLL : recopie le contenu de `_Backup_Originaux` dans le dossier du jeu, ou fais « Vérifier l'intégrité des fichiers » dans Steam.
 - Difficulté d'origine : supprime `data\difficulty.txt`.
-
-## Voir aussi
-
-[Mulderland](https://www.mulderland.com/fr/games/max-payne) propose un installateur Max Payne qui va dans le même sens : écran large, son, textures HD, exécutable 4 Go, difficulté adaptative retirée. Il télécharge tout lui-même et se règle avec une fenêtre. En revanche, il ne propose le français qu'avec les voix anglaises, ne règle pas l'image du jeu et utilise un exécutable 4 Go déjà modifié par un tiers. Ce guide fabrique le sien à partir de ta propre copie.
 
 ## À savoir
 
