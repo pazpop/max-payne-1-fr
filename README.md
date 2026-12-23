@@ -22,11 +22,11 @@ Un guide et un script pour remettre à neuf Max Payne (2001) sur un PC récent :
 |---|---|---|
 | Widescreen Fix (ThirteenAG) | Écran large, champ de vision correct, 60 images/s, Direct3D 9, son 3D restauré (DSOAL) | [GitHub](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/mp1), fichier `MaxPayne.WidescreenFix.zip` |
 | MP25 Anniversary Remaster (andrew22) | Textures HD, environ 4,3 Go une fois extraites | [Nexus Mods, mod 45](https://www.nexusmods.com/maxpayne/mods/45) |
-| Traduction française | Textes, et voix si on le souhaite | [Nexus Mods, mod 24](https://www.nexusmods.com/maxpayne/mods/24) |
+| French Localization (traductions officielles, reconditionnées pour Steam) | Textes, et voix si on le souhaite | [Nexus Mods, mod 24](https://www.nexusmods.com/maxpayne/mods/24) |
 | Steamless (atom0s) | Retire la protection Steam de l'exécutable, pour pouvoir lui donner 4 Go de mémoire | [GitHub](https://github.com/atom0s/Steamless/releases), version 3.1.0.5 |
 | Adaptive Difficulty Remover | Retire la difficulté adaptative | [ModDB](https://www.moddb.com/downloads/mpadaptivedifficultyremover) |
 
-Il faut aussi [7-Zip](https://www.7-zip.org) pour extraire les textures. Nexus Mods demande un compte gratuit. Pour les fichiers de plus de 500 Mo, prends « Standard download ».
+Il faut aussi [7-Zip](https://www.7-zip.org) pour extraire les textures. Nexus Mods demande un compte gratuit : clique sur **Manual**, puis sur **Slow download** (gratuit, juste plus lent).
 
 ## Installer avec le script
 
@@ -37,13 +37,20 @@ Il faut aussi [7-Zip](https://www.7-zip.org) pour extraire les textures. Nexus M
 1. Installe le jeu avec Steam, lance-le une fois jusqu'au menu, puis quitte.
 2. Télécharge ce dépôt : bouton vert **Code** → **Download ZIP**, puis extrais-le où tu veux.
 3. Télécharge les textures, la traduction et le mod de difficulté (liens ci-dessus) dans `Téléchargements\MaxPayne1-Mods`. Le script les y cherche.
-4. Ouvre le dossier du dépôt extrait, fais un clic droit dans un espace vide → **Ouvrir dans le Terminal**, puis tape :
+4. Ouvre le dossier du dépôt extrait, fais un clic droit dans un espace vide → **Ouvrir dans le Terminal**.
+5. D'abord un essai à blanc, qui montre ce que le script ferait sans rien toucher :
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1 -Simulation       # montre ce qu'il ferait, sans rien toucher
-powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1                   # installe, en demandant à chaque étape
-powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1 -Voix Anglaises   # voix d'origine, textes en français
+powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1 -Simulation
 ```
+
+6. Puis l'installation, qui demande avant chaque étape :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Installer-MaxPayne1.ps1
+```
+
+Une commande à la fois : colle-la, appuie sur Entrée, et attends la fin avant la suivante.
 
 Ce que fait le script :
 
@@ -64,16 +71,18 @@ Les tests du script sont dans [`tests/essai-fonctions.ps1`](tests/essai-fonction
 3. **Textures** : extrais l'archive (3,4 Go) **dans le dossier du jeu**, pas dans `data` : elle contient déjà le dossier `data`. Le jeu préfère les fichiers de `data` à ceux de ses archives `.ras`.
 4. **Français** : l'archive contient deux fichiers `.mpm`. Copie `MP1_Full_fr-FR.mpm` (tout en français) ou `MP1_TextOnly_fr-FR.mpm` (voix anglaises) dans le dossier du jeu, en remplaçant `.mpm` par `.ras`. Comme ça, le jeu le charge toujours, sans passer par le choix de mod du lanceur. Un seul des deux, jamais les deux.
 5. **Exécutable 4 Go** : passe `maxpayne.exe` dans Steamless (réglages par défaut), puis active le drapeau Large Address Aware : un seul octet dans l'en-tête, de 0x10f à 0x12f. Remplace `maxpayne.exe` par le résultat. Sans cette étape, les textures HD font planter le jeu. Elle retire la protection Steam : ne le fais que sur ta propre copie, et garde l'original.
-6. **Difficulté** : copie `difficulty.txt` dans `data`, puis règle-le (voir plus bas).
-7. **Réglages** : dans le lanceur du jeu, choisis 1920×1080 et l'anticrénelage.
+6. **Réglages** : dans le lanceur du jeu, choisis 1920×1080 et l'anticrénelage (voir plus bas).
+7. **Difficulté** (facultatif) : copie `difficulty.txt` dans `data`, puis règle-le (voir plus bas).
 
 ![Le dossier du jeu après l'installation](images/dossier.png)
 
 ## Mes réglages
 
-- Dans le jeu (`Documents\Max Payne Savegames\settings.ini`) : anticrénelage 8, filtrage anisotrope, tous les détails en élevé, 1920×1080.
+- Dans le jeu (`Documents\Max Payne Savegames\settings.ini`) : anticrénelage 8, filtrage anisotrope, couleurs 32 bits, tous les détails en élevé, 1920×1080.
 - `scripts\MaxPayne.WidescreenFix.ini` : `WriteSettingsToFile=1`, pour que le jeu range ses réglages dans `settings.ini` plutôt que dans le registre. SMAA reste à 0, il ne marche pas avec l'anticrénelage du jeu.
 - `scripts\dxwrapper.ini` : Direct3D 9 activé et 60 images/s maximum, les valeurs par défaut.
+
+Le Widescreen Fix a aussi des options que je n'ai pas changées, dans `scripts\MaxPayne.WidescreenFix.ini` : `ConsoleGamma = 1` donne une image plus contrastée, aux couleurs plus profondes, et F2 affiche les planches de BD en plein écran (`GraphicNovelMode`).
 
 Je n'ai pas réussi à dépasser 1920×1080 : le lanceur s'arrête là, et si on écrit 2560×1440 dans `settings.ini`, le jeu le remplace par 1920×1080.
 
@@ -81,7 +90,7 @@ J'ai fini le jeu avec « Textures des niveaux » en moyen. Le script les met mai
 
 ## La difficulté « Fugitive »
 
-Le mod retire la difficulté adaptative, qui rendait « Fugitive » irrégulière. Mais ses valeurs rendaient le jeu trop facile, alors je les ai durcies. Je n'ai touché qu'à « Fugitive », dans les trois blocs de `data\difficulty.txt` (minimum, défaut, maximum) :
+Le Widescreen Fix corrige déjà le défaut de la difficulté adaptative : elle redescend de nouveau au lieu de rester bloquée au plus dur. Le mod, lui, la retire complètement, pour une difficulté fixe. Mais ses valeurs rendaient le jeu trop facile, alors je les ai durcies. Je n'ai touché qu'à « Fugitive », dans les trois blocs de `data\difficulty.txt` (minimum, défaut, maximum) :
 
 | Valeur | Mod | Mon réglage |
 |---|---|---|
@@ -98,7 +107,7 @@ La visée assistée, le bullet time, Hard-Boiled et Dead on Arrival ne changent 
 
 - **« Application load error 3:0000065432 » au lancement** : le patch 4 Go appliqué sans retirer la protection Steam. L'exécutable Steam refuse d'être modifié tant qu'elle est là. Il faut passer par Steamless d'abord (étape 5).
 - **« E_OUTOFMEMORY » au chargement d'un niveau** : le jeu est un programme 32 bits limité à 2 Go, et les textures HD des niveaux pèsent environ 3,9 Go. Baisser l'anticrénelage et les textures n'a pas suffi ; l'exécutable 4 Go a tout réglé.
-- **Écrans de chargement rognés** avec le Widescreen Fix : l'auteur des textures le signale aussi.
+- **Menus et écrans de chargement en 4:3** : seul le jeu passe en écran large. C'est normal.
 
 ## Revenir en arrière
 

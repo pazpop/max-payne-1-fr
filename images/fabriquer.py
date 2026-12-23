@@ -77,7 +77,7 @@ def banniere():
 
 def etapes():
     l, h = 1280, 300
-    noms = [("Widescreen", "Fix"), ("Textures", "HD"), ("Traduction", "française"),
+    noms = [("Sauvegarde", ""), ("Widescreen", "Fix"), ("Textures", "HD"), ("Traduction", "française"),
             ("Exécutable", "4 Go"), ("Réglages", ""), ("Difficulté", "(option)")]
     pas = l / len(noms)
     contenu = fond(l, h, 2, flocons=70, ville=False)
@@ -133,10 +133,10 @@ def entetes():
     l, h = 1280, 200
     resultat = []
     for i, titre in enumerate(titres, start=1):
+        # Pas de numero : les sections du guide et ses etapes ne se numerotent pas pareil.
         contenu = (fond(l, h, 10 + i, flocons=80)
-                   + f'<text x="70" y="128" font-family="{CHIFFRES}" font-weight="bold" font-size="80" fill="{ROUGE}">{i:02d}</text>'
-                   + f'<rect x="190" y="70" width="3" height="70" fill="{GLACE}" opacity="0.5"/>'
-                   + f'<text x="220" y="124" font-family="{TITRE}" font-weight="bold" font-size="48" fill="#ffffff" '
+                   + f'<rect x="70" y="70" width="6" height="70" fill="{ROUGE}"/>'
+                   + f'<text x="100" y="124" font-family="{TITRE}" font-weight="bold" font-size="48" fill="#ffffff" '
                      f'letter-spacing="2">{titre.upper().replace("4 GO", '<tspan font-family="' + CHIFFRES + '">4</tspan> GO')}</text>')
         resultat.append((f"section-{i:02d}", l, h, svg(l, h, contenu)))
     return resultat

@@ -22,7 +22,7 @@ Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français,
 [list]
 [*] Le jeu en 16:9, avec l'interface et le champ de vision corrigés
 [*] Les textures HD du MP25 Anniversary Remaster
-[*] Le son 3D d'origine (EAX) qui revient
+[*] Le son 3D d'origine (DirectSound3D, via DSOAL) qui revient
 [*] Le jeu en français : textes et voix françaises, ou voix anglaises sous-titrées en français
 [*] Un exécutable 4 Go : sans lui, les textures HD font planter le jeu
 [*] En option : la difficulté adaptative retirée
@@ -61,7 +61,7 @@ Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français,
 [*] Crée un dossier [b]MaxPayne1-Mods[/b] dans tes Téléchargements.
 [*] Télécharge ces trois fichiers dans ce dossier :
 [list]
-[*] Textures HD : [url=https://www.nexusmods.com/maxpayne/mods/45]Nexus Mods, mod 45[/url], onglet [b]Files[/b], fichier principal (environ 3,4 Go). Pour un fichier de cette taille, prends « Standard download ».
+[*] Textures HD : [url=https://www.nexusmods.com/maxpayne/mods/45]Nexus Mods, mod 45[/url], onglet [b]Files[/b], fichier principal (environ 3,4 Go). Clique sur [b]Manual[/b], puis sur [b]Slow download[/b] (gratuit, juste plus lent).
 [*] Traduction française : [url=https://www.nexusmods.com/maxpayne/mods/24]Nexus Mods, mod 24[/url], l'archive « French Localization ».
 [*] Difficulté (facultatif) : [url=https://www.moddb.com/downloads/mpadaptivedifficultyremover]Adaptive Difficulty Remover sur ModDB[/url].
 [/list]
@@ -181,7 +181,7 @@ Si Windows cache les extensions, active-les : Explorateur > Affichage > Afficher
 
 [b]Le problème :[/b] Max Payne est un programme 32 bits, limité à 2 Go de mémoire. Les textures HD des niveaux pèsent environ 3,9 Go. Le jeu plante au chargement d'un niveau avec [b]E_OUTOFMEMORY[/b]. Chez moi, baisser les réglages n'a pas suffi.
 
-[b]La solution :[/b] activer le drapeau « Large Address Aware » (LAA), qui donne 4 Go au jeu. Mais sur la version Steam, l'exécutable est enveloppé par une protection (SteamStub) qui l'empêche alors de démarrer (« Application load error 3:0000065432 »). Il faut d'abord retirer cette enveloppe avec l'outil libre Steamless.
+[b]La solution :[/b] activer le drapeau « Large Address Aware » (LAA), qui donne 4 Go au jeu. Mais sur la version Steam, l'exécutable est enveloppé par une protection (SteamStub) qui l'empêche alors de démarrer (« Application load error 3:0000065432 »). Il faut d'abord retirer cette enveloppe avec l'outil gratuit Steamless.
 
 [quote]Cette étape modifie l'exécutable de [b]ta propre copie[/b] du jeu, uniquement pour lui donner 4 Go. Garde l'original : il est dans _Backup_Originaux. Une vérification des fichiers par Steam remet l'exécutable d'origine.[/quote]
 
@@ -202,7 +202,7 @@ Si Windows cache les extensions, active-les : Explorateur > Affichage > Afficher
 
 [h1]Étape 6 : les réglages[/h1]
 
-[b]Dans le lanceur du jeu[/b] : 1920x1080, anticrénelage 8, filtrage anisotrope, tous les détails en élevé.
+[b]Dans le lanceur du jeu[/b] : 1920x1080, antirepliement 8 exemples, filtrage anisotrope, couleurs 32 bits, tous les détails en élevé.
 
 Le lanceur s'arrête à 1920x1080. J'ai essayé d'écrire 2560x1440 dans les réglages : le jeu remet 1920x1080. L'image reste en 16:9, ta carte graphique l'agrandit à l'écran.
 
@@ -214,9 +214,11 @@ Le jeu range alors ses réglages dans [b]Documents\Max Payne Savegames\settings.
 
 [b]Dans scripts\dxwrapper.ini[/b] : rien à changer. Direct3D 9 et la limite à 60 images/s sont déjà actifs par défaut.
 
+[b]Options à essayer[/b] : [b]ConsoleGamma = 1[/b] (dans MaxPayne.WidescreenFix.ini) donne une image plus contrastée, aux couleurs plus profondes. En jeu, [b]F2[/b] affiche les planches de BD en plein écran.
+
 [h1]Étape 7 (facultatif) : la difficulté « Fugitive »[/h1]
 
-Par défaut, Max Payne adapte sa difficulté à ta façon de jouer, ce qui la rend irrégulière. Le mod Adaptive Difficulty Remover retire cette adaptation, mais ses valeurs rendent le jeu trop facile. Je les ai durcies.
+Par défaut, Max Payne adapte sa difficulté à ta façon de jouer. Le Widescreen Fix corrige déjà le défaut qui la bloquait au plus dur. Le mod Adaptive Difficulty Remover va plus loin : il la retire, pour une difficulté fixe. Mais ses valeurs rendent le jeu trop facile, alors je les ai durcies.
 
 [olist]
 [*] Copie [b]difficulty.txt[/b] de l'archive dans le dossier [b]data[/b] du jeu.
@@ -257,8 +259,8 @@ Vérifie que le fichier de traduction est à côté de maxpayne.exe, qu'il finit
 [b]Les textures HD n'apparaissent pas[/b]
 Regarde s'il existe un dossier data\data : l'archive a été extraite au mauvais endroit (étape 3).
 
-[b]Les écrans de chargement sont rognés[/b]
-C'est connu avec le Widescreen Fix, l'auteur des textures le signale aussi. Sans conséquence.
+[b]Les menus et écrans de chargement restent en 4:3[/b]
+C'est normal : seul le jeu passe en écran large.
 
 [b]Revenir à l'état d'origine[/b]
 Remets les fichiers de _Backup_Originaux, ou fais « Vérifier l'intégrité des fichiers » dans Steam. Pour la difficulté d'origine, supprime data\difficulty.txt.
@@ -274,7 +276,7 @@ Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
 [list]
 [*] Widescreen Fix, ThirteenAG : [url=https://github.com/ThirteenAG/WidescreenFixesPack]github.com/ThirteenAG/WidescreenFixesPack[/url]
 [*] MP25 Anniversary Remaster, andrew22 : [url=https://www.nexusmods.com/maxpayne/mods/45]nexusmods.com/maxpayne/mods/45[/url]
-[*] Traduction française : [url=https://www.nexusmods.com/maxpayne/mods/24]nexusmods.com/maxpayne/mods/24[/url]
+[*] French Localization (traductions officielles reconditionnées pour Steam) : [url=https://www.nexusmods.com/maxpayne/mods/24]nexusmods.com/maxpayne/mods/24[/url]
 [*] Adaptive Difficulty Remover : [url=https://www.moddb.com/downloads/mpadaptivedifficultyremover]moddb.com[/url]
 [*] Steamless, atom0s : [url=https://github.com/atom0s/Steamless]github.com/atom0s/Steamless[/url]
 [*] 7-Zip : [url=https://www.7-zip.org]7-zip.org[/url]
