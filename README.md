@@ -1,5 +1,7 @@
 # Max Payne 1 en français, écran large et textures HD (version Steam)
 
+![Max Payne, version Steam, guide en français](images/banniere.png)
+
 Un guide et un script pour remettre à neuf Max Payne (2001) sur un PC récent : écran large, textures HD, son 3D, français, et sans plantage. J'ai terminé le jeu en entier avec cette installation (Windows 11, RTX 3080).
 
 ## Sommaire
@@ -27,6 +29,8 @@ Un guide et un script pour remettre à neuf Max Payne (2001) sur un PC récent :
 Il faut aussi [7-Zip](https://www.7-zip.org) pour extraire les textures. Nexus Mods demande un compte gratuit. Pour les fichiers de plus de 500 Mo, prends « Standard download ».
 
 ## Installer avec le script
+
+![Les étapes, dans l'ordre](images/etapes.png)
 
 [`Installer-MaxPayne1.ps1`](Installer-MaxPayne1.ps1) fait toute l'installation et vérifie les réglages. On peut le relancer autant qu'on veut : il saute ce qui est déjà fait, et demande avant chaque modification.
 
@@ -62,6 +66,8 @@ Les tests du script sont dans [`tests/essai-fonctions.ps1`](tests/essai-fonction
 5. **Exécutable 4 Go** : passe `maxpayne.exe` dans Steamless (réglages par défaut), puis active le drapeau Large Address Aware : un seul octet dans l'en-tête, de 0x10f à 0x12f. Remplace `maxpayne.exe` par le résultat. Sans cette étape, les textures HD font planter le jeu. Elle retire la protection Steam : ne le fais que sur ta propre copie, et garde l'original.
 6. **Difficulté** : copie `difficulty.txt` dans `data`, puis règle-le (voir plus bas).
 7. **Réglages** : dans le lanceur du jeu, choisis 1920×1080 et l'anticrénelage.
+
+![Le dossier du jeu après l'installation](images/dossier.png)
 
 ## Mes réglages
 
@@ -108,4 +114,4 @@ La visée assistée, le bullet time, Hard-Boiled et Dead on Arrival ne changent 
 - Ce dépôt ne contient aucun fichier du jeu ni des mods : seulement des liens vers les pages de leurs auteurs. Merci à eux.
 - Je ne suis lié ni à Remedy, ni à Rockstar, ni aux auteurs des mods. Tout se fait sur ta propre copie, à tes risques.
 - Guide et script écrits avec l'aide d'une IA (Claude), puis testés en vrai sur le jeu.
-- Licence : [CC0 1.0](LICENSE), fais-en ce que tu veux.
+- Licence : [CC0 1.0](LICENSE), fais-en ce que tu veux. Les illustrations sont dessinées par un script du dépôt, sans image du jeu ([crédits](images/CREDITS.md)).

@@ -13,4 +13,6 @@ Type : guide d'installation de mods (documentation) et script PowerShell, dépô
   Widescreen Fix et de Steamless dans `Téléchargements\MaxPayne1-Mods`, et un accès à GitHub.
 - Aucun fichier de mod ni du jeu dans le dépôt : seulement des liens vers les pages des auteurs. Un téléchargement
   automatique vient de GitHub, avec une empreinte SHA-256 vérifiée.
+- Images : `images/` est dessiné par `images/fabriquer.py` (Python + Edge sans fenêtre), sans image du jeu ; crédits
+  dans `images/CREDITS.md`. Les captures officielles pour le guide Steam vont dans `images-steam/`, ignoré par Git.
 - Origine : ce guide vient du dépôt privé `jeux-pc-remaster-fr`, qui ne garde qu'un lien vers celui-ci.

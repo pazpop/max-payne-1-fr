@@ -2,11 +2,17 @@
 GUIDE STEAM : MAX PAYNE 1
 Format : balises des guides Steam. Chaque bloc "SECTION" = une section du guide, à coller telle quelle.
 Titre : Max Payne 1 en français : écran large, textures HD, son 3D et sans plantage
+Images : dans l'éditeur du guide Steam, onglet « Images », envoie les PNG du dossier images/ (et, si tu veux,
+des captures de images-steam/). Puis, là où une ligne « >> IMAGE » l'indique, clique sur l'image envoyée pour
+insérer sa balise [previewimg=...], et supprime la ligne « >> IMAGE ».
+Vignette du guide : images/banniere.png.
 Résumé : Installer Max Payne 1 (Steam) sur un PC récent : écran large, textures HD, son 3D, français (voix FR ou VO), exécutable 4 Go contre les plantages. Script automatique ou installation pas à pas.
 =====================================================================
 
 
 === SECTION 1 : Introduction ===
+
+>> IMAGE : images/section-01.png
 
 [h1]Max Payne 1 sur un PC récent[/h1]
 
@@ -21,6 +27,8 @@ Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français,
 [*] Un exécutable 4 Go : sans lui, les textures HD font planter le jeu
 [*] En option : la difficulté adaptative retirée
 [/list]
+
+>> IMAGE (facultatif) : une capture de images-steam/, par exemple capture-steam-01.jpg
 
 [b]Deux façons de faire[/b]
 [list]
@@ -42,6 +50,8 @@ Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français,
 
 === SECTION 2 : Préparation ===
 
+>> IMAGE : images/section-02.png
+
 [h1]Préparation[/h1]
 
 [olist]
@@ -62,6 +72,8 @@ Le Widescreen Fix et Steamless n'ont pas besoin d'être téléchargés si tu uti
 
 === SECTION 3 : Méthode rapide, le script ===
 
+>> IMAGE : images/section-03.png
+
 [h1]Méthode rapide : le script d'installation[/h1]
 
 Le script [b]Installer-MaxPayne1.ps1[/b] fait toutes les étapes de ce guide. Tu peux le relancer autant que tu veux : il saute ce qui est déjà fait et vérifie tes réglages.
@@ -76,6 +88,8 @@ Le script [b]Installer-MaxPayne1.ps1[/b] fait toutes les étapes de ce guide. Tu
 [*] Réponds [b]o[/b] (oui) aux questions. La première fois, il te demande les voix : [b]1[/b] = françaises, [b]2[/b] = anglaises avec textes et sous-titres en français.
 [*] À la fin, il affiche un bilan. Tout doit être « OK ».
 [/olist]
+
+>> IMAGE : images/etapes.png
 
 [b]Ce que fait le script[/b]
 [list]
@@ -92,10 +106,14 @@ Le script [b]Installer-MaxPayne1.ps1[/b] fait toutes les étapes de ce guide. Tu
 [*] Si le script dit que [b]settings.ini[/b] n'existe pas encore : lance le jeu une fois, quitte-le, puis relance le script.
 [/list]
 
+>> IMAGE : images/dossier.png
+
 Avec le script, tu as fini : passe directement à la section 10 (Dépannage) si quelque chose coince.
 
 
 === SECTION 4 : Sauvegarde (à la main) ===
+
+>> IMAGE : images/section-04.png
 
 [h1]À la main, étape 1 : la sauvegarde[/h1]
 
@@ -105,6 +123,8 @@ Si quelque chose tourne mal, tu remets ces fichiers, ou tu fais « Vérifier l'i
 
 
 === SECTION 5 : Écran large (à la main) ===
+
+>> IMAGE : images/section-05.png
 
 [h1]Étape 2 : le Widescreen Fix[/h1]
 
@@ -119,6 +139,8 @@ Ce correctif de ThirteenAG met le jeu en écran large, corrige le champ de visio
 
 === SECTION 6 : Textures HD (à la main) ===
 
+>> IMAGE : images/section-06.png
+
 [h1]Étape 3 : les textures HD[/h1]
 
 [olist]
@@ -131,6 +153,8 @@ Ce correctif de ThirteenAG met le jeu en écran large, corrige le champ de visio
 
 
 === SECTION 7 : Français (à la main) ===
+
+>> IMAGE : images/section-07.png
 
 [h1]Étape 4 : le jeu en français[/h1]
 
@@ -150,6 +174,8 @@ Si Windows cache les extensions, active-les : Explorateur > Affichage > Afficher
 
 
 === SECTION 8 : Exécutable 4 Go (à la main) ===
+
+>> IMAGE : images/section-08.png
 
 [h1]Étape 5 : l'exécutable 4 Go (indispensable avec les textures HD)[/h1]
 
@@ -171,6 +197,8 @@ Si Windows cache les extensions, active-les : Explorateur > Affichage > Afficher
 
 
 === SECTION 9 : Réglages et difficulté (à la main) ===
+
+>> IMAGE : images/section-09.png
 
 [h1]Étape 6 : les réglages[/h1]
 
@@ -210,6 +238,8 @@ Pour ajuster à ton goût, ce sont la régénération et les antalgiques qui com
 
 === SECTION 10 : Dépannage ===
 
+>> IMAGE : images/section-10.png
+
 [h1]Dépannage[/h1]
 
 [b]« Application load error 3:0000065432 » au lancement[/b]
@@ -236,6 +266,8 @@ Remets les fichiers de _Backup_Originaux, ou fais « Vérifier l'intégrité des
 
 === SECTION 11 : Liens et crédits ===
 
+>> IMAGE : images/section-11.png
+
 [h1]Liens et crédits[/h1]
 
 Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
@@ -251,5 +283,7 @@ Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
 [b]Voir aussi[/b] : [url=https://www.mulderland.com/fr/games/max-payne]Mulderland[/url] propose un installateur Max Payne qui va dans le même sens, avec une fenêtre de réglages. Il ne propose le français qu'avec les voix anglaises et utilise un exécutable 4 Go déjà modifié par un tiers.
 
 [b]Le script et ce guide[/b] : [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url]
+
+Illustrations dessinées pour ce guide (sans image du jeu). Si tu as mis des captures de la page Steam : « Captures : page Steam officielle de Max Payne (Remedy / Rockstar Games). »
 
 Si ce guide t'a aidé, un pouce et un favori me font plaisir. Dis-moi en commentaire ce qui a coincé chez toi.
