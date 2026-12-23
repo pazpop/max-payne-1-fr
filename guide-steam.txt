@@ -1,10 +1,12 @@
 =====================================================================
 GUIDE STEAM : MAX PAYNE 1
+Publié : https://steamcommunity.com/sharedfiles/filedetails/?id=3861752350
 Format : balises des guides Steam. Chaque bloc "SECTION" = une section du guide, à coller telle quelle.
 Titre : Max Payne 1 en français : écran large, textures HD, son 3D et sans plantage
 Images : dans l'éditeur du guide Steam, onglet « Images », envoie les PNG du dossier images/ (et, si tu veux,
 des captures de images-steam/). Puis, là où une ligne « >> IMAGE » l'indique, clique sur l'image envoyée pour
 insérer sa balise [previewimg=...], et supprime la ligne « >> IMAGE ».
+Catégories : Modes de jeu, Mods ou configuration, Guides détaillés.
 Vignette du guide : images/vignette.png (Steam la veut carrée).
 Résumé : Installer Max Payne 1 (Steam) sur un PC récent : écran large, textures HD, son 3D, français (voix FR ou VO), exécutable 4 Go contre les plantages. Script automatique ou installation pas à pas.
 =====================================================================
@@ -27,8 +29,6 @@ Ce guide remet Max Payne à neuf : écran large, textures HD, son 3D, français,
 [*] Un exécutable 4 Go : sans lui, les textures HD font planter le jeu
 [*] En option : la difficulté adaptative retirée
 [/list]
-
->> IMAGE (facultatif) : une capture de images-steam/, par exemple capture-steam-01.jpg
 
 [b]Deux façons de faire[/b]
 [list]
@@ -284,6 +284,6 @@ Merci aux auteurs de ces mods, sans qui rien de tout ça n'existerait :
 
 [b]Le script et ce guide[/b] : [url=https://github.com/pazpop/max-payne-1-fr]github.com/pazpop/max-payne-1-fr[/url]
 
-Illustrations dessinées pour ce guide (sans image du jeu). Si tu as mis des captures de la page Steam : « Captures : page Steam officielle de Max Payne (Remedy / Rockstar Games). »
+Illustrations dessinées pour ce guide (sans image du jeu).
 
 Si ce guide t'a aidé, un pouce et un favori me font plaisir. Dis-moi en commentaire ce qui a coincé chez toi.

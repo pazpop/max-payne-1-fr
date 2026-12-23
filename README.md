@@ -4,6 +4,8 @@
 
 Un guide et un script pour remettre à neuf Max Payne (2001) sur un PC récent : écran large, textures HD, son 3D, français, et sans plantage. J'ai terminé le jeu en entier avec cette installation (Windows 11, RTX 3080).
 
+Le même guide existe sur Steam : [Max Payne 1 en français, sur la communauté Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3861752350).
+
 ## Sommaire
 
 - [Les mods](#les-mods)
